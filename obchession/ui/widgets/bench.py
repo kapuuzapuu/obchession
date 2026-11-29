@@ -25,6 +25,28 @@ a rectangle, and `tests/test_army.py` fills the bench to the cap."""
 CELL_WIDTH = 4
 
 
+def step(index: int, direction: str) -> int:
+    """Walk a bench cursor one square, clamped at the edges.
+
+    Lives beside `COLUMNS` because it is the same fact: how the slots are
+    arranged. Both the fight and post-fight screens drive a bench cursor, and
+    this arithmetic was written out in full in each of them -- it survived the
+    4-to-3 column change only because both copies happened to read `COLUMNS`.
+    Pure, so neither screen needs a widget instance to ask.
+    """
+    rows = config.INVENTORY_CAP // COLUMNS
+    column, row = index % COLUMNS, index // COLUMNS
+    if direction == "left":
+        column = max(0, column - 1)
+    elif direction == "right":
+        column = min(COLUMNS - 1, column + 1)
+    elif direction == "up":
+        row = max(0, row - 1)
+    else:
+        row = min(rows - 1, row + 1)
+    return row * COLUMNS + column
+
+
 class BenchView(Static):
     """Renders inventory slots. Emits SlotClicked / SlotHovered."""
 

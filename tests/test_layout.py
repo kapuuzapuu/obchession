@@ -413,3 +413,69 @@ def test_every_rank_and_file_is_labelled_exactly_once():
 def test_the_board_spends_no_columns_on_gutters():
     for cell_w, cell_h in CELL_LADDER:
         assert board_size(cell_w, cell_h) == (8 * cell_w, 8 * cell_h)
+
+
+# -- the CSS mirror ------------------------------------------------------
+#
+# `ui.layout` hardcodes sizes that also appear in `ObchessionApp.CSS`, and
+# derives the board and the scoresheet from them. The duplication is
+# deliberate -- measuring sibling widgets mid-layout is the mis-measurement
+# that has broken this UI repeatedly -- but it was unprotected, and it has
+# grown from three constants to ten. Changing either copy alone produces no
+# error: the board quietly stops fitting, or the scoresheet overflows its
+# panel. These read the CSS back and refuse the drift.
+
+
+def _css_rules():
+    """{selector: {property: value}} parsed out of the app's stylesheet."""
+    import re
+
+    from obchession.app import ObchessionApp
+
+    rules = {}
+    for selector, body in re.findall(r"([#.][\w-]+)\s*\{([^}]*)\}", ObchessionApp.CSS):
+        rules[selector] = {
+            k.strip(): v.strip()
+            for k, _, v in (p.partition(":") for p in body.split(";"))
+            if k.strip()
+        }
+    return rules
+
+
+def test_the_column_widths_match_the_stylesheet():
+    from obchession.ui.layout import LEFT_COLUMN, MAIN_PAD_X, RIGHT_MIN
+
+    css = _css_rules()
+    assert int(css["#left"]["width"]) == LEFT_COLUMN
+    assert int(css["#right"]["min-width"]) == RIGHT_MIN
+    # `#main`'s padding is "top right bottom left"; the layout budgets both sides
+    padding = css["#main"]["padding"].split()
+    assert int(padding[1]) + int(padding[-1]) == MAIN_PAD_X
+
+
+def test_the_panel_heights_match_the_stylesheet():
+    """`sheet_rows` subtracts these to decide how many move rows fit. If the
+    CSS says 5 and the layout says 4, the sheet is a row out and nothing
+    complains."""
+    from obchession.ui.layout import (ENEMY_PANEL_ROWS, PANEL_GAP,
+                                      PURSE_PANEL_ROWS)
+
+    css = _css_rules()
+    assert int(css["#enemy"]["height"]) == ENEMY_PANEL_ROWS
+    assert int(css["#payout"]["height"]) == PURSE_PANEL_ROWS
+    for selector in ("#enemy", "#payout", "#log"):
+        assert int(css[selector].get("margin-bottom", 1)) == PANEL_GAP, (
+            "%s disagrees with PANEL_GAP" % selector)
+
+
+def test_the_sheet_panel_reserves_the_rows_it_claims_to():
+    """SHEET_CHROME is 'two of border and one of header'. Assert the border
+    is really there rather than trusting the comment."""
+    from obchession.ui.layout import SHEET_CHROME, sheet_height, sheet_rows
+
+    css = _css_rules()
+    assert css[".panel"]["border"].startswith("round"), \
+        "the scoresheet is a .panel; SHEET_CHROME assumes it has a border"
+    assert SHEET_CHROME == 2 + 1
+    for board_height in (24, 32, 48):
+        assert sheet_height(board_height) == sheet_rows(board_height) + SHEET_CHROME

@@ -29,7 +29,7 @@ from ...core.postfight import PostFight, Slot, Step, catalogue
 from ...core.run import RunState
 from .. import theme
 from ..layout import scale_board
-from ..widgets.bench import COLUMNS as BENCH_COLUMNS
+from ..widgets.bench import step as bench_step
 from ..widgets.bench import BenchView
 from ..widgets.board_view import BoardView
 from ..widgets.devbar import POSTFIGHT_KEYS, DevBar
@@ -460,18 +460,7 @@ class PostFightScreen(Screen):
             rank = min(7, max(0, chess.square_rank(self.board_cursor) + dr))
             self.board_cursor = chess.square(file, rank)
         else:
-            rows = config.INVENTORY_CAP // BENCH_COLUMNS
-            column = self.bench_cursor % BENCH_COLUMNS
-            row = self.bench_cursor // BENCH_COLUMNS
-            if direction == "left":
-                column = max(0, column - 1)
-            elif direction == "right":
-                column = min(BENCH_COLUMNS - 1, column + 1)
-            elif direction == "up":
-                row = max(0, row - 1)
-            else:
-                row = min(rows - 1, row + 1)
-            self.bench_cursor = row * BENCH_COLUMNS + column
+            self.bench_cursor = bench_step(self.bench_cursor, direction)
         self.notice = None
         self.refresh_all()
 

@@ -14,7 +14,6 @@ deleting it, give it empty steps.
 from __future__ import annotations
 
 import io
-import math
 import struct
 import wave
 from dataclasses import dataclass

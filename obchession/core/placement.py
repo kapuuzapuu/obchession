@@ -13,7 +13,7 @@ so the fight you were given is still the fight you fight.
 
 from __future__ import annotations
 
-from typing import Dict, Iterator, Optional, Sequence
+from typing import Iterator, Optional, Sequence
 
 import chess
 

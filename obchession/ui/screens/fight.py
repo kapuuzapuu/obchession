@@ -24,8 +24,8 @@ from ...core.fight import Fight, Outcome
 from ...core.run import RunState
 from .. import theme
 from ..layout import scale_board
-from ..widgets.bench import COLUMNS as BENCH_COLUMNS
 from ..widgets.bench import BenchView
+from ..widgets.bench import step as bench_step
 from ..widgets.board_view import BoardView
 from ..widgets.devbar import DevBar
 from ..widgets.enemy import EnemyCard
@@ -240,18 +240,7 @@ class FightScreen(Screen):
         self.refresh_all()
 
     def _move_bench_cursor(self, direction: str) -> None:
-        rows = config.INVENTORY_CAP // BENCH_COLUMNS
-        column = self.bench_cursor % BENCH_COLUMNS
-        row = self.bench_cursor // BENCH_COLUMNS
-        if direction == "left":
-            column = max(0, column - 1)
-        elif direction == "right":
-            column = min(BENCH_COLUMNS - 1, column + 1)
-        elif direction == "up":
-            row = max(0, row - 1)
-        else:
-            row = min(rows - 1, row + 1)
-        self.bench_cursor = row * BENCH_COLUMNS + column
+        self.bench_cursor = bench_step(self.bench_cursor, direction)
         self.notice = None
         self.refresh_all()
 
