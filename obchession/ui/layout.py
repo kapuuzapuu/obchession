@@ -28,7 +28,10 @@ LEFT_COLUMN = 17
 """Width of the bench column (`#left`)."""
 
 RIGHT_MIN = 25
-"""Smallest the panel column (`#right`) may be squeezed to (`min-width`)."""
+"""Width of the panel column (`#right`).
+
+Fixed rather than elastic: its panels hold 21 columns of content, and a rail
+that swallowed every spare column only ever drew wider empty boxes."""
 
 MAIN_PAD_X = 2
 """`#main` pads one column on each side, outside all three columns."""
@@ -41,9 +44,20 @@ Counted off `FightScreen._status_text`: a transient line -- a notice, or
 the same two lines.
 """
 
-CHROME_ROWS = 3 + STATUS_MAX_ROWS
-"""Rows the board never gets: the top bar, the padding above it, the
-status block's top margin, and the status block itself at full height."""
+MAIN_PAD_TOP = 1
+"""And one row above them, none below."""
+
+STATUS_ROWS = 1 + STATUS_MAX_ROWS
+"""The status block under the board: its top margin plus the block itself."""
+
+CHROME_ROWS = MAIN_PAD_TOP + STATUS_ROWS
+"""Rows the board never gets: the padding above the columns, and the status
+block below them.
+
+It counted a row for the top bar until that bar was deleted, so the game
+asked for one row more than it drew and the largest squares arrived a row
+later than they could have. Derived from the two constants it is actually
+made of now, rather than written as a number."""
 
 ENEMY_PANEL_ROWS = 4
 PURSE_PANEL_ROWS = 6
@@ -118,6 +132,13 @@ def scale_board(screen) -> Tuple[int, int]:
     view.styles.width = width
     view.styles.height = height
     screen.query_one("#center").styles.width = width
+
+    # Size the whole composition to its contents so the screen can centre it.
+    # Left elastic it filled the terminal, which on anything large meant a
+    # board stuck in the corner with a growing void under and beside it.
+    main = screen.query_one("#main")
+    main.styles.width = LEFT_COLUMN + width + RIGHT_MIN + MAIN_PAD_X
+    main.styles.height = height + STATUS_ROWS + MAIN_PAD_TOP
 
     # The panel column is pinned to the board's height rather than left to
     # fill the screen. Its last panel is elastic, so on a tall terminal it

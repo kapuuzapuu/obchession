@@ -41,13 +41,17 @@ STOCKFISH_PATH=/opt/homebrew/bin/stockfish ./.venv/bin/python -m obchession
 
 If it can't find one, it exits with install instructions rather than a stack trace.
 
-Terminal should be at least **100×29**. That is the floor, not the target — the
+Terminal should be at least **100×28**. That is the floor, not the target — the
 board picks the largest squares that fit and redraws as you resize the window:
 
 | terminal | square | board |
 |---|---|---|
-| 100×29 | 7×3 | 56×24 |
-| 116×37 | 9×4 | 72×32 |
+| 100×28 | 7×3 | 56×24 |
+| 116×36 | 9×4 | 72×32 |
+
+Those are the only two sizes it has. Give it a bigger window and the layout
+does not stretch — it centres, and the extra becomes margin. A rail that grew
+with the terminal only ever drew wider empty boxes.
 
 Ranks and files are written inside the corner of the edge squares rather than
 in gutters around the board, which is where four of those columns and one of

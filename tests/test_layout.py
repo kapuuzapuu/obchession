@@ -447,7 +447,9 @@ def test_the_column_widths_match_the_stylesheet():
 
     css = _css_rules()
     assert int(css["#left"]["width"]) == LEFT_COLUMN
-    assert int(css["#right"]["min-width"]) == RIGHT_MIN
+    assert int(css["#right"]["width"]) == RIGHT_MIN
+    assert "min-width" not in css["#right"], \
+        "the rail is fixed now; an elastic one drew wider empty boxes"
     # `#main`'s padding is "top right bottom left"; the layout budgets both sides
     padding = css["#main"]["padding"].split()
     assert int(padding[1]) + int(padding[-1]) == MAIN_PAD_X
@@ -479,3 +481,51 @@ def test_the_sheet_panel_reserves_the_rows_it_claims_to():
     assert SHEET_CHROME == 2 + 1
     for board_height in (24, 32, 48):
         assert sheet_height(board_height) == sheet_rows(board_height) + SHEET_CHROME
+
+
+def test_the_composition_is_centred_with_even_margins():
+    """It has only two sizes, so every spare column and row is margin. Left
+    elastic, the board sat in the top-left corner of a large terminal with a
+    growing void under and beside it."""
+    from obchession.ui.layout import minimum_terminal
+
+    async def scenario():
+        for size in (minimum_terminal(), (140, 44), (220, 62)):
+            # a fresh app per size: one app cannot be run_test'd twice
+            app = ObchessionApp(engine=FakeEngine(), seed=1)
+            async with app.run_test(size=size) as pilot:
+                run = make_run()
+                await app.push_screen(FightScreen(run, make_fight(run)))
+                for _ in range(6):
+                    await pilot.pause()
+                main = app.screen.query_one("#main").region
+                left, right = main.x, size[0] - main.right
+                top, bottom = main.y, size[1] - main.bottom
+                assert abs(left - right) <= 1, (
+                    "%s: %d cols left, %d right" % (size, left, right))
+                assert abs(top - bottom) <= 1, (
+                    "%s: %d rows above, %d below" % (size, top, bottom))
+
+    drive(scenario)
+
+
+def test_the_chrome_budget_matches_what_the_screen_actually_draws():
+    """CHROME_ROWS counted a row for the top bar long after that bar was
+    deleted, so the game asked for one row more than it used and the largest
+    squares arrived a rung late. Derive it, then check it against reality."""
+    from obchession.ui.layout import CHROME_ROWS
+
+    async def scenario():
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
+        async with app.run_test(size=(140, 44)) as pilot:
+            run = make_run()
+            await app.push_screen(FightScreen(run, make_fight(run)))
+            for _ in range(6):
+                await pilot.pause()
+            board = app.screen.query_one("#board").region
+            main = app.screen.query_one("#main").region
+            assert main.height == board.height + CHROME_ROWS, (
+                "#main is %d tall around a %d-row board; CHROME_ROWS says %d"
+                % (main.height, board.height, CHROME_ROWS))
+
+    drive(scenario)

@@ -975,12 +975,18 @@ def test_every_single_move_advances_the_bar_by_exactly_one_block():
 
 
 def test_the_scale_does_not_change_with_the_window():
-    """One block is one move at 104 columns and at 160. A bar you have to
-    re-learn on every resize is not a bar."""
+    """One tick is one move at 100 columns and at 160. A bar you have to
+    re-learn on every resize is not a bar.
+
+    The rail itself is now a fixed width too, so this holds for a second
+    reason as well as the first -- assert both, because the bar's own
+    arithmetic should survive the rail ever becoming elastic again.
+    """
     probes = [0, 4, 13, 27, 41]
     narrow = _bars_at(MIN_TERMINAL, probes)
     wide = _bars_at((160, 44), probes)
-    assert wide.pop("width") > narrow.pop("width"), "the rails were the same width"
+    assert wide.pop("width") == narrow.pop("width"), \
+        "the panel rail should be the same width at every terminal size"
     for moves in probes:
         assert narrow[moves][BAR_ROW] == wide[moves][BAR_ROW], (
             "move %d drew %r narrow and %r wide"

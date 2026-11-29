@@ -43,9 +43,15 @@ class ObchessionApp(App):
     TITLE = "Obchession"
 
     CSS = """
+    /* The composition has exactly two sizes, 100x29 and 116x37, because the
+       board stops growing at its largest square. Past that the game used to
+       stay pinned to the top left and grow a hole beside it; now the spare
+       space becomes margin on all four sides. `#devbar` is docked, so it
+       stays on the floor rather than being centred with everything else. */
     Screen {
         background: #0b0d12;
         color: #c3c8d2;
+        align: center middle;
     }
 
     #road {
@@ -53,8 +59,11 @@ class ObchessionApp(App):
         margin-bottom: 1;
     }
 
+    /* Both of these are starting values. ui/layout.scale_board sets the
+       real ones, because they depend on which square size fits. */
     #main {
-        height: 1fr;
+        width: 100;
+        height: 29;
         padding: 1 1 0 1;
     }
 
@@ -71,9 +80,10 @@ class ObchessionApp(App):
         height: 1fr;
     }
 
+    /* Fixed, not 1fr. The panels hold 21 columns of content; letting the
+       rail absorb every spare column just drew wider empty boxes. */
     #right {
-        width: 1fr;
-        min-width: 25;
+        width: 25;
         height: 1fr;
     }
 
