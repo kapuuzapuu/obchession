@@ -7,8 +7,8 @@ Every test here runs without a Stockfish binary -- the opponent is injected, so
 import chess
 import pytest
 
-from chessvania.core.army import army_from_fen
-from chessvania.core.fight import Fight, Outcome
+from obchession.core.army import army_from_fen
+from obchession.core.fight import Fight, Outcome
 
 
 def scripted(*ucis):
@@ -125,7 +125,7 @@ def test_captured_pieces_are_named_and_gone_for_good():
 
 
 def test_survivors_age_by_one_fight_and_the_bench_does_not():
-    from chessvania.core.army import Piece
+    from obchession.core.army import Piece
 
     army = army_from_fen("8/8/8/8/8/8/8/R2QK3 w - - 0 1")
     benched = Piece(chess.KNIGHT)

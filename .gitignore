@@ -12,7 +12,7 @@ dist/
 .mypy_cache/
 .ruff_cache/
 
-# Save files, if anyone points CHESSVANIA_DATA_DIR at the working tree.
+# Save files, if anyone points OBCHESSION_DATA_DIR at the working tree.
 # The real ones live in the platform user-data directory.
 saves/
 *.save

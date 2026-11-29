@@ -19,7 +19,7 @@ import chess
 DEV_MODE = False
 """Diagnostics mode. Deliberately NOT reachable from any menu -- flip this line
 to True and the dev bar plus its F-key shortcuts appear. `__main__` also turns
-it on for CHESSVANIA_DEV=1; the environment is read there rather than here so
+it on for OBCHESSION_DEV=1; the environment is read there rather than here so
 this module stays what it claims to be, a file of plain constants with no
 import-time side effects.
 

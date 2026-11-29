@@ -91,7 +91,7 @@ class Audio:
             return cached
 
         if self._directory is None:
-            self._directory = Path(tempfile.mkdtemp(prefix="chessvania-audio-"))
+            self._directory = Path(tempfile.mkdtemp(prefix="obchession-audio-"))
             atexit.register(shutil.rmtree, self._directory, True)
 
         path = self._directory / ("%s-%d.wav" % (name, self.volume))

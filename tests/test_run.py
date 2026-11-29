@@ -2,11 +2,11 @@
 
 import random
 
-from chessvania import config
-from chessvania.core.army import army_from_fen
-from chessvania.core.ladder import build_ladder, tier_for_slot
-from chessvania.core.run import Phase, new_run
-from chessvania.data.enemies import POOLS
+from obchession import config
+from obchession.core.army import army_from_fen
+from obchession.core.ladder import build_ladder, tier_for_slot
+from obchession.core.run import Phase, new_run
+from obchession.data.enemies import POOLS
 
 TEXTBOOK = "8/8/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1"
 

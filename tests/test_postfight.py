@@ -5,12 +5,12 @@ import random
 import chess
 import pytest
 
-from chessvania import config
-from chessvania.core.army import Piece, army_from_fen
-from chessvania.core.ladder import build_ladder
-from chessvania.core.postfight import PostFight, Slot, Step
-from chessvania.core.run import new_run
-from chessvania.data.enemies import POOLS
+from obchession import config
+from obchession.core.army import Piece, army_from_fen
+from obchession.core.ladder import build_ladder
+from obchession.core.postfight import PostFight, Slot, Step
+from obchession.core.run import new_run
+from obchession.data.enemies import POOLS
 
 TEXTBOOK = "8/8/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1"
 SHIELD = "8/8/8/8/8/8/PPPPPPPP/RN2KN1R w - - 0 1"
@@ -108,7 +108,7 @@ def test_the_shop_never_runs_out():
 
 
 def test_every_piece_type_is_always_in_stock():
-    from chessvania.core.economy import buyable_types
+    from obchession.core.economy import buyable_types
 
     run = make_run(gold=99)
     phase = at_shop(run)
@@ -231,7 +231,7 @@ def test_selling_is_bench_only():
 
 
 def test_selling_pays_and_removes_the_piece():
-    from chessvania.core.economy import sell_value
+    from obchession.core.economy import sell_value
 
     army = army_from_fen(TEXTBOOK)
     army.add_to_inventory(Piece(chess.QUEEN))

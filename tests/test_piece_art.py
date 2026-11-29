@@ -2,8 +2,8 @@
 
 import chess
 
-from chessvania.ui import piece_art
-from chessvania.ui.widgets.board_view import CELL_LADDER, BoardView
+from obchession.ui import piece_art
+from obchession.ui.widgets.board_view import CELL_LADDER, BoardView
 
 PIECE_TYPES = (chess.PAWN, chess.KNIGHT, chess.BISHOP,
                chess.ROOK, chess.QUEEN, chess.KING)
@@ -83,13 +83,13 @@ def test_a_drawn_board_keeps_its_rectangle():
     """The art path must not change the widget's footprint."""
     import asyncio
 
-    from chessvania.ui.widgets.board_view import board_size
+    from obchession.ui.widgets.board_view import board_size
 
     async def scenario():
-        from chessvania.app import ChessvaniaApp
-        from chessvania.ui.screens.menu import MenuScreen
+        from obchession.app import ObchessionApp
+        from obchession.ui.screens.menu import MenuScreen
 
-        app = ChessvaniaApp(seed=1)
+        app = ObchessionApp(seed=1)
         async with app.run_test(size=(120, 40)) as pilot:
             await pilot.press("escape")
             await pilot.pause()

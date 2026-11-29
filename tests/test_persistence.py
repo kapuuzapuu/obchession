@@ -9,13 +9,13 @@ import random
 
 import chess
 
-from chessvania import config
-from chessvania.core.army import Piece, army_from_fen, next_piece_id
-from chessvania.core.ladder import build_ladder
-from chessvania.core.progress import Profile
-from chessvania.core.run import new_run
-from chessvania.data.enemies import POOLS
-from chessvania.persistence import (
+from obchession import config
+from obchession.core.army import Piece, army_from_fen, next_piece_id
+from obchession.core.ladder import build_ladder
+from obchession.core.progress import Profile
+from obchession.core.run import new_run
+from obchession.data.enemies import POOLS
+from obchession.persistence import (
     clear_run,
     data_dir,
     has_saved_run,

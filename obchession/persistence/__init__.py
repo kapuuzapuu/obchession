@@ -1,7 +1,7 @@
 """Reading and writing save files.
 
 THE ONLY LAYER THAT OWNS DURABLE STATE. Everything the game remembers between
-launches is written here and nowhere else, so "what does Chessvania save?" is
+launches is written here and nowhere else, so "what does Obchession save?" is
 answered by reading one package. `core` holds the rules, this holds the JSON.
 
 Stated as a property rather than as "the only layer that touches a filesystem",

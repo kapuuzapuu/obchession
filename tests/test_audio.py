@@ -5,11 +5,11 @@ import wave
 
 import pytest
 
-from chessvania.app import ChessvaniaApp
-from chessvania.audio import Audio, SilentAudio
-from chessvania.audio import player as player_module
-from chessvania.audio.tones import NOISE, RATE, SOUNDS, SQUARE, TRIANGLE, render, wav_for
-from chessvania.ui.layout import minimum_terminal
+from obchession.app import ObchessionApp
+from obchession.audio import Audio, SilentAudio
+from obchession.audio import player as player_module
+from obchession.audio.tones import NOISE, RATE, SOUNDS, SQUARE, TRIANGLE, render, wav_for
+from obchession.ui.layout import minimum_terminal
 
 MIN_TERMINAL = minimum_terminal()
 
@@ -179,7 +179,7 @@ def test_the_silent_player_records_without_playing():
 def test_the_app_routes_sounds_through_the_injected_player():
     async def scenario():
         audio = SilentAudio()
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1, audio=audio)
+        app = ObchessionApp(engine=FakeEngine(), seed=1, audio=audio)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             await pilot.press("escape")       # skip the boot animation
             await pilot.pause()
@@ -193,15 +193,15 @@ def test_the_app_routes_sounds_through_the_injected_player():
 
 def test_settings_reach_the_player_at_startup():
     async def scenario():
-        from chessvania.persistence import save_profile
-        from chessvania.core.progress import Profile
+        from obchession.persistence import save_profile
+        from obchession.core.progress import Profile
 
         profile = Profile()
         profile.settings.audio = False
         profile.settings.volume = 35
         save_profile(profile)
 
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             await pilot.pause()
             assert app.audio.enabled is False

@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "chessvania"
+name = "obchession"
 version = "0.1.0"
 description = "A terminal chess roguelike: pilot a persistent army up a ladder of Stockfish opponents."
 readme = "README.md"
@@ -20,10 +20,10 @@ dependencies = [
 dev = ["pytest>=7"]
 
 [project.scripts]
-chessvania = "chessvania.__main__:main"
+obchession = "obchession.__main__:main"
 
 [tool.setuptools.packages.find]
-include = ["chessvania*"]
+include = ["obchession*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

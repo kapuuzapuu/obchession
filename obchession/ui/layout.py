@@ -6,7 +6,7 @@ or elastic in CSS, but the board cannot be -- it has to land on a whole number
 of squares, so its size is chosen here in Python and pushed into the CSS rather
 than the other way round.
 
-The constants below mirror `ChessvaniaApp.CSS`. That duplication is deliberate
+The constants below mirror `ObchessionApp.CSS`. That duplication is deliberate
 and narrow: the alternative is measuring sibling widgets during a layout pass,
 which is exactly the mis-measurement that has bitten this UI before. Keep them
 in step -- `tests/test_layout.py` fails if the board stops fitting.

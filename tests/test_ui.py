@@ -9,18 +9,18 @@ import chess
 
 from textual.widgets import Button, Static
 
-from chessvania import config
-from chessvania.app import ChessvaniaApp
-from chessvania.core.postfight import Step
-from chessvania.ui import theme
-from chessvania.ui.screens.fight import FightScreen, Zone
-from chessvania.ui.widgets.board_view import CELL_LADDER, BoardView, board_size
-from chessvania.ui.screens.loadout import LoadoutScreen
-from chessvania.ui.screens.postfight import PostFightScreen
-from chessvania.ui.screens.postfight import Zone as PostZone
-from chessvania.ui.screens.menu import MenuScreen
+from obchession import config
+from obchession.app import ObchessionApp
+from obchession.core.postfight import Step
+from obchession.ui import theme
+from obchession.ui.screens.fight import FightScreen, Zone
+from obchession.ui.widgets.board_view import CELL_LADDER, BoardView, board_size
+from obchession.ui.screens.loadout import LoadoutScreen
+from obchession.ui.screens.postfight import PostFightScreen
+from obchession.ui.screens.postfight import Zone as PostZone
+from obchession.ui.screens.menu import MenuScreen
 
-from chessvania.ui.layout import minimum_terminal
+from obchession.ui.layout import minimum_terminal
 
 MIN_TERMINAL = minimum_terminal()
 
@@ -79,7 +79,7 @@ def drive(scenario):
 
 def test_app_boots_to_the_menu():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             assert isinstance(app.screen, MenuScreen)
             await pilot.press("escape")
@@ -94,7 +94,7 @@ def test_app_boots_to_the_menu():
 def test_starting_a_run_reaches_the_fight_screen():
     async def scenario():
         engine = FakeEngine()
-        app = ChessvaniaApp(engine=engine, seed=1)
+        app = ObchessionApp(engine=engine, seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             await start_fight(pilot, app)
 
@@ -144,7 +144,7 @@ async def move_cursor_to(pilot, screen, square):
 
 def test_arrow_keys_move_the_cursor():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             start = screen.cursor
@@ -162,7 +162,7 @@ def test_arrow_keys_move_the_cursor():
 
 def test_the_cursor_stops_at_the_board_edge():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             for _ in range(12):
@@ -175,7 +175,7 @@ def test_the_cursor_stops_at_the_board_edge():
 
 def test_selecting_then_moving_plays_the_move():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             assert screen.fight.player_moves == 0
@@ -199,7 +199,7 @@ def test_selecting_then_moving_plays_the_move():
 
 def test_escape_clears_a_selection():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             await move_cursor_to(pilot, screen, chess.E2)
@@ -217,7 +217,7 @@ def test_escape_clears_a_selection():
 
 def test_selecting_an_empty_square_does_nothing():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             await move_cursor_to(pilot, screen, chess.E5)
@@ -231,7 +231,7 @@ def test_selecting_an_empty_square_does_nothing():
 
 def test_tab_switches_between_board_and_bench():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             assert screen.zone is Zone.BOARD
@@ -256,8 +256,8 @@ def test_tab_switches_between_board_and_bench():
 
 async def promotion_ready_screen(pilot, app):
     """Swap in a fight where a pawn is one push from the last rank."""
-    from chessvania.core.army import army_from_fen
-    from chessvania.core.fight import Fight
+    from obchession.core.army import army_from_fen
+    from obchession.core.fight import Fight
 
     await start_fight(pilot, app)
     run = app.run_state
@@ -283,7 +283,7 @@ async def open_the_promotion_picker(pilot, screen):
 
 def test_promotion_opens_a_picker_instead_of_auto_queening():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await promotion_ready_screen(pilot, app)
             await open_the_promotion_picker(pilot, screen)
@@ -299,7 +299,7 @@ def test_promotion_opens_a_picker_instead_of_auto_queening():
 
 def test_the_picker_can_under_promote_by_letter():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await promotion_ready_screen(pilot, app)
             await open_the_promotion_picker(pilot, screen)
@@ -316,7 +316,7 @@ def test_the_picker_can_under_promote_by_letter():
 
 def test_the_picker_can_under_promote_with_arrows():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await promotion_ready_screen(pilot, app)
             await open_the_promotion_picker(pilot, screen)
@@ -335,7 +335,7 @@ def test_the_picker_can_under_promote_with_arrows():
 
 def test_escape_cancels_a_promotion():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await promotion_ready_screen(pilot, app)
             await open_the_promotion_picker(pilot, screen)
@@ -351,7 +351,7 @@ def test_escape_cancels_a_promotion():
 
 def test_post_fight_runs_on_the_keyboard():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             app.finish_fight(app.run_state, screen.fight, [], won=True)
@@ -382,7 +382,7 @@ def test_post_fight_runs_on_the_keyboard():
 
 def test_swap_step_exposes_board_and_bench_to_the_keyboard():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             app.finish_fight(app.run_state, screen.fight, [], won=True)
@@ -412,7 +412,7 @@ def test_swap_step_exposes_board_and_bench_to_the_keyboard():
 
 def test_there_is_no_text_input_left():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             assert not screen.query("Input")
@@ -422,7 +422,7 @@ def test_there_is_no_text_input_left():
 
 def test_winning_routes_into_the_post_fight_rail():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             await start_fight(pilot, app)
 
@@ -454,7 +454,7 @@ def test_winning_routes_into_the_post_fight_rail():
 
 def test_buying_in_the_ui_benches_the_piece():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             await start_fight(pilot, app)
 
@@ -481,7 +481,7 @@ def test_the_whole_ui_fits_the_minimum_terminal():
     """104x30 is the supported minimum; every control must stay clickable."""
 
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=(104, 36)) as pilot:
             await start_fight(pilot, app)
 
@@ -518,14 +518,14 @@ def test_the_whole_ui_fits_the_minimum_terminal():
 
 def test_losing_routes_to_defeat():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             await start_fight(pilot, app)
 
             app.finish_fight(app.run_state, app.screen.fight, [], won=False)
             await pilot.pause()
 
-            from chessvania.ui.screens.gameover import GameOverScreen
+            from obchession.ui.screens.gameover import GameOverScreen
 
             assert isinstance(app.screen, GameOverScreen)
             assert app.screen.won is False
@@ -537,9 +537,9 @@ def test_a_spent_swap_budget_refuses_at_the_first_press():
     """No lit squares, no "legal" copy -- nothing that implies a swap is coming."""
 
     async def scenario():
-        from chessvania.core.postfight import Slot
+        from obchession.core.postfight import Slot
 
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             app.finish_fight(app.run_state, screen.fight, [], won=True)
@@ -567,7 +567,7 @@ def test_the_payout_panel_shows_what_you_are_about_to_be_paid():
     """It read `run.gold`, which before collecting is still last round's."""
 
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             app.run_state.gold = 0
@@ -591,9 +591,9 @@ def test_sell_is_the_only_button_and_lights_only_for_bench_pieces():
     """
 
     async def scenario():
-        from chessvania.core.postfight import Slot
+        from obchession.core.postfight import Slot
 
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             app.finish_fight(app.run_state, screen.fight, [], won=True)
@@ -624,7 +624,7 @@ def test_sell_is_the_only_button_and_lights_only_for_bench_pieces():
 
 def test_the_swap_budget_reads_beside_the_bench_not_in_the_market():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             app.finish_fight(app.run_state, screen.fight, [], won=True)
@@ -647,9 +647,9 @@ def test_the_sell_button_fits_the_column_it_is_drawn_in():
     """The left column is 17 wide; the thing this replaced was invisible there."""
 
     async def scenario():
-        from chessvania.core.postfight import Slot
+        from obchession.core.postfight import Slot
 
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             app.finish_fight(app.run_state, screen.fight, [], won=True)
@@ -678,7 +678,7 @@ def test_next_battle_is_the_only_way_out_and_banks_the_bonus_itself():
     """Skip used to be a second button you had to notice and press."""
 
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             app.finish_fight(app.run_state, screen.fight, [], won=True)
@@ -710,7 +710,7 @@ def test_next_battle_is_the_only_way_out_and_banks_the_bonus_itself():
 
 def test_the_note_says_the_bonus_is_gone_once_you_buy():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             app.finish_fight(app.run_state, screen.fight, [], won=True)
@@ -733,7 +733,7 @@ def test_the_note_says_the_bonus_is_gone_once_you_buy():
 
 def test_the_advance_note_fits_the_column():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             app.finish_fight(app.run_state, screen.fight, [], won=True)
@@ -753,7 +753,7 @@ def test_the_payout_screen_draws_no_empty_panels():
     """A bordered box around nothing reads as something that failed to load."""
 
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             app.finish_fight(app.run_state, screen.fight, [], won=True)
@@ -782,7 +782,7 @@ def test_the_payout_labels_its_numbers():
     """"◇0 → ◇5" on its own does not say what is going from 0 to 5."""
 
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             app.run_state.gold = 0
@@ -798,7 +798,7 @@ def test_the_payout_labels_its_numbers():
 
 
 def _enemy_card(pilot, app):
-    from chessvania.ui.widgets.enemy import EnemyCard
+    from obchession.ui.widgets.enemy import EnemyCard
 
     return app.screen.query_one("#enemy", EnemyCard)
 
@@ -807,7 +807,7 @@ def test_the_enemy_card_names_the_opponent_its_tier_and_its_elo():
     """Three facts, no prose. The name leads; the rest qualifies it."""
 
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             card = _enemy_card(pilot, app).render().plain
@@ -823,7 +823,7 @@ def test_the_enemy_card_shows_the_elo_the_engine_really_gets():
     """Not a tier label dressed up as a number -- the value handed to Stockfish."""
 
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             assert str(app.run_state.elo) in _enemy_card(pilot, app).render().plain
@@ -835,10 +835,10 @@ def test_every_enemy_card_fits_the_rail():
     """Checked against all 20 enemies and all four tiers, not just the first."""
 
     async def scenario():
-        from chessvania.data.enemies import POOLS
-        from chessvania.ui.widgets.enemy import EnemyCard
+        from obchession.data.enemies import POOLS
+        from obchession.ui.widgets.enemy import EnemyCard
 
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             card = _enemy_card(pilot, app)
@@ -862,12 +862,12 @@ def test_every_enemy_card_fits_the_rail():
 
 def _purse_frames(moves_list, banked=0):
     """Render the purse at a list of move counts, inside the real rail."""
-    from chessvania.ui.widgets.purse import Purse
+    from obchession.ui.widgets.purse import Purse
 
     out = {}
 
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             await start_fight(pilot, app)
             purse = app.screen.query_one("#payout", Purse)
@@ -892,12 +892,12 @@ def test_the_purse_fits_the_rail_at_every_move_count():
 
 def test_the_payout_falls_as_the_fight_runs_long():
     """With the prose gone, the lit rung IS the headline -- so test that."""
-    from chessvania.ui.widgets.purse import Purse
+    from obchession.ui.widgets.purse import Purse
 
     lit = {}
 
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             await start_fight(pilot, app)
             purse = app.screen.query_one("#payout", Purse)
@@ -922,7 +922,7 @@ def test_the_bar_is_drawn_in_whole_cells_only():
     Nothing in the bar may be a partial block: a mark that is a hairline at
     one move and a slab at the next is encoding its own rounding error.
     """
-    from chessvania.ui.widgets.purse import LIVE_CELL, SPENT_CELL
+    from obchession.ui.widgets.purse import LIVE_CELL, SPENT_CELL
 
     frames = _purse_frames([0, 1, 7, 13, 22, 31, 44, 99])
     frames.pop("width")
@@ -936,12 +936,12 @@ def test_the_bar_is_drawn_in_whole_cells_only():
 
 def _bars_at(size, moves_list):
     """The bar row at a given terminal size, per move count."""
-    from chessvania.ui.widgets.purse import Purse
+    from obchession.ui.widgets.purse import Purse
 
     out = {}
 
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=size) as pilot:
             await start_fight(pilot, app)
             purse = app.screen.query_one("#payout", Purse)
@@ -962,7 +962,7 @@ def test_every_single_move_advances_the_bar_by_exactly_one_block():
     counts = list(range(0, config.PAYOUT_TIERS[-1][0] + 1))
     frames = _bars_at(MIN_TERMINAL, counts)
     frames.pop("width")
-    from chessvania.ui.widgets.purse import LIVE_CELL
+    from obchession.ui.widgets.purse import LIVE_CELL
 
     lit = [frames[m][BAR_ROW].count(LIVE_CELL) for m in counts]
     for moves in counts[1:]:
@@ -1040,13 +1040,13 @@ def test_the_skip_bonus_is_added_to_the_ladder_and_not_hidden_inside_it():
 def test_the_ladder_shows_what_a_stake_would_actually_pay():
     """The reason there is no 'win now' line: an NG+ penalty IS in the rungs
     (unlike the skip bonus), so the lit one needs no gloss."""
-    from chessvania.ui.widgets.purse import Purse
+    from obchession.ui.widgets.purse import Purse
 
     starved = next(s for s in config.STAKES if s.payout_penalty == 2)
     rungs = {}
 
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             await start_fight(pilot, app)
             purse = app.screen.query_one("#payout", Purse)
@@ -1068,12 +1068,12 @@ def _scoresheet(plies, size=None, seed=4):
     """Play `plies` legal plies and return the rendered sheet plus the fight."""
     import random
 
-    from chessvania.ui.widgets.scoresheet import Scoresheet
+    from obchession.ui.widgets.scoresheet import Scoresheet
 
     out = {}
 
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=size or MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             board, rng = screen.fight.board, random.Random(seed)
@@ -1103,7 +1103,7 @@ def _scoresheet(plies, size=None, seed=4):
 def test_the_scoresheet_shows_a_round_number_of_rows():
     """9 on a small screen and 17 on a large one were whatever the column had
     left over. These are numbers you can learn."""
-    from chessvania.ui.layout import SHEET_ROWS, minimum_terminal
+    from obchession.ui.layout import SHEET_ROWS, minimum_terminal
 
     assert _scoresheet(0, size=minimum_terminal())["visible"] == SHEET_ROWS[0]
     assert _scoresheet(0, size=(140, 50))["visible"] == SHEET_ROWS[-1]
@@ -1129,10 +1129,10 @@ def test_a_short_game_still_fills_the_sheet_and_a_long_one_keeps_every_move():
 def test_the_scoresheet_does_not_take_the_arrow_keys_from_the_board():
     """A focusable scroll region inside the fight screen swallows the one
     input the whole game runs on."""
-    from chessvania.ui.widgets.scoresheet import Scoresheet
+    from obchession.ui.widgets.scoresheet import Scoresheet
 
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             screen = await start_fight(pilot, app)
             body = screen.query_one("#log", Scoresheet).query_one("#sheet-body")
@@ -1166,7 +1166,7 @@ def test_the_sheet_numbers_every_row_in_order_from_one():
 
 
 def test_the_caret_marks_the_cell_that_is_waiting():
-    from chessvania.ui.widgets.scoresheet import CARET, NUM_W, SAN_W
+    from obchession.ui.widgets.scoresheet import CARET, NUM_W, SAN_W
 
     after_yours = _scoresheet(1)["lines"]
     live = [r for r in after_yours if CARET in r][-1]
@@ -1190,8 +1190,8 @@ def test_the_sheet_never_draws_a_half_grown_frame_during_a_resize():
     """
     from textual.widgets import Static
 
-    from chessvania.ui.layout import minimum_terminal, sheet_rows
-    from chessvania.ui.widgets.scoresheet import Scoresheet
+    from obchession.ui.layout import minimum_terminal, sheet_rows
+    from obchession.ui.widgets.scoresheet import Scoresheet
 
     drawn = []
     original = Static.update
@@ -1202,7 +1202,7 @@ def test_the_sheet_never_draws_a_half_grown_frame_during_a_resize():
         return original(self, renderable, **kwargs)
 
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=minimum_terminal()) as pilot:
             screen = await start_fight(pilot, app)
             Static.update = record

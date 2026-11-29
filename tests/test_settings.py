@@ -6,15 +6,15 @@ import pathlib
 
 import chess
 
-from chessvania.app import ChessvaniaApp
-from chessvania.core.progress import Profile, Settings
-from chessvania.persistence import load_profile, save_profile
-from chessvania.persistence.paths import profile_path
-from chessvania.ui import theme
-from chessvania.ui.screens.menu import MenuScreen
-from chessvania.ui.screens.settings import ROWS, SettingsScreen
+from obchession.app import ObchessionApp
+from obchession.core.progress import Profile, Settings
+from obchession.persistence import load_profile, save_profile
+from obchession.persistence.paths import profile_path
+from obchession.ui import theme
+from obchession.ui.screens.menu import MenuScreen
+from obchession.ui.screens.settings import ROWS, SettingsScreen
 
-from chessvania.ui.layout import minimum_terminal
+from obchession.ui.layout import minimum_terminal
 
 MIN_TERMINAL = minimum_terminal()
 
@@ -68,8 +68,8 @@ def test_the_two_sides_stay_distinguishable_without_colour():
 
 def test_core_does_not_decide_how_a_piece_is_drawn():
     """Glyph choice is presentation; `core` returns piece types, not symbols."""
-    import chessvania.core.army as army_module
-    import chessvania.core.postfight as postfight_module
+    import obchession.core.army as army_module
+    import obchession.core.postfight as postfight_module
 
     for module in (army_module, postfight_module):
         assert "unicode_symbol" not in pathlib.Path(module.__file__).read_text(), (
@@ -142,7 +142,7 @@ def test_unknown_settings_keys_are_ignored():
 
 def test_settings_opens_from_the_menu_and_comes_back():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             menu = await settled_menu(pilot, app)
             menu.index = [i.id for i in menu.items].index("settings")
@@ -159,7 +159,7 @@ def test_settings_opens_from_the_menu_and_comes_back():
 
 def test_toggling_applies_immediately_and_writes_to_disk():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             menu = await settled_menu(pilot, app)
             menu.index = [i.id for i in menu.items].index("settings")
@@ -180,7 +180,7 @@ def test_toggling_applies_immediately_and_writes_to_disk():
 
 def test_volume_steps_and_clamps():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             menu = await settled_menu(pilot, app)
             menu.index = [i.id for i in menu.items].index("settings")
@@ -215,7 +215,7 @@ def test_turning_the_animation_off_skips_it_next_launch():
         profile.settings.boot_animation = False
         save_profile(profile)
 
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             await pilot.pause()
             menu = app.screen
@@ -229,7 +229,7 @@ def test_turning_the_animation_off_skips_it_next_launch():
 
 def test_the_animation_still_plays_when_it_is_left_on():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             assert app.screen.animating is True
 
@@ -243,7 +243,7 @@ def test_the_saved_preference_is_applied_at_startup():
         profile.settings.volume = 20
         save_profile(profile)
 
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=MIN_TERMINAL) as pilot:
             await pilot.pause()
             assert app.audio.enabled is False
@@ -254,7 +254,7 @@ def test_the_saved_preference_is_applied_at_startup():
 
 def test_the_settings_screen_fits_the_minimum_terminal():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=(104, 36)) as pilot:
             menu = await settled_menu(pilot, app)
             menu.index = [i.id for i in menu.items].index("settings")

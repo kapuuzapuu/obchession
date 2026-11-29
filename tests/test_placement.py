@@ -2,16 +2,16 @@
 
 import chess
 
-from chessvania import config
-from chessvania.core.army import army_from_fen, compose_board
-from chessvania.core.ladder import Formation
-from chessvania.core.legality import is_legal_position, position_errors
-from chessvania.core.placement import (
+from obchession import config
+from obchession.core.army import army_from_fen, compose_board
+from obchession.core.ladder import Formation
+from obchession.core.legality import is_legal_position, position_errors
+from obchession.core.placement import (
     choose_placement,
     formation_variants,
     pairing_is_playable,
 )
-from chessvania.data.enemies import POOLS
+from obchession.data.enemies import POOLS
 
 # A rook on d1 with nothing in the way stares straight down the d-file.
 SNIPER = "8/8/8/8/8/8/8/3RK3 w - - 0 1"
@@ -68,7 +68,7 @@ def test_choose_placement_slides_the_enemy_rather_than_swapping_it():
 
 def test_choose_placement_always_yields_white_to_move_across_the_library():
     """Every loadout against every formation, with the real pools."""
-    from chessvania.data.loadouts import LOADOUTS
+    from obchession.data.loadouts import LOADOUTS
 
     for loadout in LOADOUTS:
         army = army_from_fen(loadout.fen)

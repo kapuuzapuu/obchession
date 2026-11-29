@@ -39,8 +39,8 @@ from .ui.screens.postfight import PostFightScreen
 from .ui.screens.settings import SettingsScreen
 
 
-class ChessvaniaApp(App):
-    TITLE = "Chessvania"
+class ObchessionApp(App):
+    TITLE = "Obchession"
 
     CSS = """
     Screen {

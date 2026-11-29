@@ -10,7 +10,7 @@ def isolated_saves(tmp_path, monkeypatch):
     Autouse and unconditional: without it a test run would read and overwrite
     the player's real profile and run-in-progress.
     """
-    monkeypatch.setenv("CHESSVANIA_DATA_DIR", str(tmp_path / "saves"))
+    monkeypatch.setenv("OBCHESSION_DATA_DIR", str(tmp_path / "saves"))
 
 
 @pytest.fixture(autouse=True)
@@ -23,7 +23,7 @@ def silent_audio(monkeypatch):
     same path a machine without one takes, so the degrade-to-silence promise is
     under test on every run rather than only on the machines that lack sound.
     """
-    from chessvania.audio import player
+    from obchession.audio import player
 
     monkeypatch.setattr(player, "_playsound", None)
     # And hold every `play` call to a real sound name while we are here. The

@@ -19,10 +19,17 @@ from ...core.progress import Profile
 from .. import theme
 
 BANNER = [
-    " ▄▄▄▄ ▄▄ ▄▄ ▄▄▄▄▄  ▄▄▄▄  ▄▄▄▄ ▄▄ ▄▄  ▄▄▄  ▄▄  ▄▄ ▄▄  ▄▄▄ ",
-    "██▀▀▀ ██▄██ ██▄▄  ███▄▄ ███▄▄ ██▄██ ██▀██ ███▄██ ██ ██▀██",
-    "▀████ ██ ██ ██▄▄▄ ▄▄██▀ ▄▄██▀  ▀█▀  ██▀██ ██ ▀██ ██ ██▀██",
+    " ▄▄▄  ▄▄▄▄   ▄▄▄▄ ▄▄ ▄▄ ▄▄▄▄▄  ▄▄▄▄  ▄▄▄▄ ▄▄  ▄▄▄  ▄▄  ▄▄",
+    "██▀██ ██▄█▀ ██▀▀▀ ██▄██ ██▄▄  ███▄▄ ███▄▄ ██ ██▀██ ███▄██",
+    "▀███▀ ██▄█▀ ▀████ ██ ██ ██▄▄▄ ▄▄██▀ ▄▄██▀ ██ ▀███▀ ██ ▀██",
 ]
+"""OBCHESSION, drawn as 5x6 pixel letters folded into three character rows.
+
+Each `▄` is a bottom pixel, `▀` a top one and `█` both, so three rows of text
+carry six rows of art. Letters are five pixels wide and one apart, except I at
+two and N at six -- the same alphabet the old wordmark used, with O and B drawn
+to match it: 57 columns either way, which is why nothing around it moved.
+"""
 
 MARCH = "♜♞♝♛♚♝♞♜"
 """The pieces that walk in under the banner during the boot sequence."""

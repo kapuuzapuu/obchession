@@ -11,14 +11,14 @@ import os
 from pathlib import Path
 from typing import Any, Optional
 
-APP_NAME = "chessvania"
-ENV_OVERRIDE = "CHESSVANIA_DATA_DIR"
+APP_NAME = "obchession"
+ENV_OVERRIDE = "OBCHESSION_DATA_DIR"
 
 
 def data_dir() -> Path:
     """The save directory, created on demand.
 
-    Honours CHESSVANIA_DATA_DIR, otherwise the platform's user-data location.
+    Honours OBCHESSION_DATA_DIR, otherwise the platform's user-data location.
     """
     override = os.environ.get(ENV_OVERRIDE)
     if override:

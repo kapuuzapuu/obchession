@@ -1,9 +1,9 @@
 import chess
 import pytest
 
-from chessvania import config
-from chessvania.core.army import Army, Piece, army_from_fen, compose_board
-from chessvania.core.legality import is_legal_position, position_errors, square_accepts
+from obchession import config
+from obchession.core.army import Army, Piece, army_from_fen, compose_board
+from obchession.core.legality import is_legal_position, position_errors, square_accepts
 
 TEXTBOOK = "8/8/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1"
 
@@ -109,7 +109,7 @@ def test_copy_preserves_identity():
 def test_the_bench_is_a_whole_rectangle():
     """The cursor walks rows and columns, so a cap that does not divide by
     the row width leaves unreachable slots in the last row."""
-    from chessvania.ui.widgets.bench import COLUMNS
+    from obchession.ui.widgets.bench import COLUMNS
 
     assert config.INVENTORY_CAP % COLUMNS == 0, (
         "%d slots across %d columns leaves a ragged row"

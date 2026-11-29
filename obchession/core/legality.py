@@ -46,7 +46,7 @@ def placement_error(piece_type: int, square: chess.Square) -> Optional[str]:
     """Why this piece may not rest on this square, or None if it may.
 
     Two rules compose here. Standard chess forbids a pawn on rank 1 or 8, and
-    Chessvania confines your deployment to the first `DEPLOYMENT_RANKS` ranks --
+    Obchession confines your deployment to the first `DEPLOYMENT_RANKS` ranks --
     so pawns end up with ranks 2 to 3 without that being stated anywhere.
 
     Returns prose rather than a bool because the swap phase shows it verbatim.

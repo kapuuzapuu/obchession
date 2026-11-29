@@ -6,18 +6,18 @@ import random
 
 import chess
 
-from chessvania import config
-from chessvania.app import ChessvaniaApp
-from chessvania.core.army import army_from_fen
-from chessvania.core.fight import Fight
-from chessvania.core.ladder import build_ladder
-from chessvania.core.postfight import PostFight
-from chessvania.core.run import new_run
-from chessvania.data.enemies import POOLS
-from chessvania.ui.layout import LEFT_COLUMN, MAIN_PAD_X, RIGHT_MIN, board_budget
-from chessvania.ui.screens.fight import FightScreen
-from chessvania.ui.screens.postfight import PostFightScreen
-from chessvania.ui.widgets.board_view import (
+from obchession import config
+from obchession.app import ObchessionApp
+from obchession.core.army import army_from_fen
+from obchession.core.fight import Fight
+from obchession.core.ladder import build_ladder
+from obchession.core.postfight import PostFight
+from obchession.core.run import new_run
+from obchession.data.enemies import POOLS
+from obchession.ui.layout import LEFT_COLUMN, MAIN_PAD_X, RIGHT_MIN, board_budget
+from obchession.ui.screens.fight import FightScreen
+from obchession.ui.screens.postfight import PostFightScreen
+from obchession.ui.widgets.board_view import (
     CELL_LADDER,
     BoardView,
     board_size,
@@ -102,7 +102,7 @@ def test_each_rung_fits_the_size_it_claims():
     the moment another async test has run first.
     """
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=FLOOR) as pilot:
             run = make_run()
             await app.push_screen(FightScreen(run, make_fight(run)))
@@ -135,7 +135,7 @@ def test_a_chosen_rung_always_fits_its_three_columns():
 def test_clicking_lands_on_the_right_square_at_every_size():
     """The hit-test has to follow the cell size, or the mouse drifts as it grows."""
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=FLOOR) as pilot:
             run = make_run()
             await app.push_screen(FightScreen(run, make_fight(run)))
@@ -170,7 +170,7 @@ def _overflow(screen, size):
 
 def test_the_fight_board_grows_and_shrinks_with_the_terminal():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=FLOOR) as pilot:
             run = make_run()
             await app.push_screen(FightScreen(run, make_fight(run)))
@@ -195,7 +195,7 @@ def test_the_fight_board_grows_and_shrinks_with_the_terminal():
 
 def test_nothing_overflows_at_any_terminal_size():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=FLOOR) as pilot:
             run = make_run()
             await app.push_screen(FightScreen(run, make_fight(run)))
@@ -213,7 +213,7 @@ def test_nothing_overflows_at_any_terminal_size():
 
 def test_the_postfight_board_scales_too():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=FLOOR) as pilot:
             run = make_run()
             phase = PostFight(run, 5, [])
@@ -244,7 +244,7 @@ def test_the_destination_marker_sits_at_the_cell_centre():
     reads as a block rather than a dot.
     """
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=(160, 55)) as pilot:
             run = make_run()
             await app.push_screen(FightScreen(run, make_fight(run)))
@@ -271,7 +271,7 @@ def test_the_destination_marker_sits_at_the_cell_centre():
 
 def test_the_marker_is_centred_horizontally_too():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=(160, 55)) as pilot:
             run = make_run()
             await app.push_screen(FightScreen(run, make_fight(run)))
@@ -300,12 +300,12 @@ def _road_frames():
     Textual widgets need a running loop to exist at all, so these go through
     `run_test` like every other widget test here.
     """
-    from chessvania.ui.widgets.road import Road
+    from obchession.ui.widgets.road import Road
 
     frames = []
 
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=FLOOR) as pilot:
             run = make_run()
             await app.push_screen(FightScreen(run, make_fight(run)))
@@ -320,8 +320,8 @@ def _road_frames():
 
 
 def test_the_road_shows_nine_fights_across_three_antes():
-    from chessvania import config
-    from chessvania.ui.widgets.road import BOSS, BOSS_AHEAD, FIGHT_AHEAD
+    from obchession import config
+    from obchession.ui.widgets.road import BOSS, BOSS_AHEAD, FIGHT_AHEAD
 
     rows = _road_frames()[0].rstrip("\n").split("\n")
     assert len(rows) == 1 + config.ANTES, "a header and one row per ante"
@@ -338,7 +338,7 @@ def test_the_road_marks_where_you_are():
 def test_the_road_fills_in_as_you_clear_fights():
     """The map used to carry a "4/9" as well. It does not any more, so the
     thing that counter asserted now has to be asserted of the nodes."""
-    from chessvania.ui.widgets.road import BOSS, FIGHT_DONE
+    from obchession.ui.widgets.road import BOSS, FIGHT_DONE
 
     total = config.ANTES * config.FIGHTS_PER_ANTE
     for position, frame in enumerate(_road_frames()):
@@ -356,7 +356,7 @@ def test_the_road_is_flush_with_the_column():
 
 def test_the_road_fits_the_rail_it_is_drawn_in():
     """17 columns, and the old top bar is not there to spill into."""
-    from chessvania.ui.layout import LEFT_COLUMN
+    from obchession.ui.layout import LEFT_COLUMN
 
     for frame in _road_frames():
         for line in frame.split("\n"):
@@ -375,7 +375,7 @@ def test_a_coordinate_can_never_land_on_a_piece():
     depends on it. If a sprite ever grows into a corner this fails instead of
     quietly swallowing a letter.
     """
-    from chessvania.ui import piece_art
+    from obchession.ui import piece_art
 
     for cell_w, cell_h in CELL_LADDER:
         for piece_type in (chess.PAWN, chess.KNIGHT, chess.BISHOP,
@@ -391,7 +391,7 @@ def test_a_coordinate_can_never_land_on_a_piece():
 
 def test_every_rank_and_file_is_labelled_exactly_once():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test(size=(160, 55)) as pilot:
             run = make_run()
             await app.push_screen(FightScreen(run, make_fight(run)))

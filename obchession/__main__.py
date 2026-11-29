@@ -1,4 +1,4 @@
-"""Entry point: `python -m chessvania`."""
+"""Entry point: `python -m obchession`."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from .engine import EngineNotFound, locate_binary
 def main() -> int:
     # The entry point is where the environment gets read; config.py stays a
     # module of plain constants.
-    if os.environ.get("CHESSVANIA_DEV"):
+    if os.environ.get("OBCHESSION_DEV"):
         config.DEV_MODE = True
 
     # Resolve Stockfish BEFORE the TUI starts, so a missing engine produces a
@@ -23,9 +23,9 @@ def main() -> int:
         print(str(exc), file=sys.stderr)
         return 1
 
-    from .app import ChessvaniaApp
+    from .app import ObchessionApp
 
-    ChessvaniaApp().run()
+    ObchessionApp().run()
     return 0
 
 

@@ -1,7 +1,7 @@
 import chess
 
-from chessvania import config
-from chessvania.core.economy import (
+from obchession import config
+from obchession.core.economy import (
     base_payout,
     compute_payout,
     price_of,
@@ -55,7 +55,7 @@ def test_sell_is_half_price_with_a_floor():
 
 
 def test_kings_are_not_for_sale():
-    from chessvania.core.economy import buyable_types
+    from obchession.core.economy import buyable_types
 
     assert chess.KING not in buyable_types()
 

@@ -208,8 +208,8 @@ def art_for(cell_w: int, cell_h: int, piece_type: int) -> Optional[List[str]]:
 # Preview tool
 # --------------------------------------------------------------------------
 #
-#     python -m chessvania.ui.piece_art          every size
-#     python -m chessvania.ui.piece_art 5x2      just one
+#     python -m obchession.ui.piece_art          every size
+#     python -m obchession.ui.piece_art 5x2      just one
 #
 # Edit PIXELS above, run this, look. It checks the rules as it goes so a
 # mistake shows up as a message rather than a sheared board.

@@ -5,13 +5,13 @@ import asyncio
 import chess
 import pytest
 
-from chessvania import config
-from chessvania.app import ChessvaniaApp
-from chessvania.core.fight import Outcome
-from chessvania.core.postfight import Step
-from chessvania.ui.screens.fight import FightScreen
-from chessvania.ui.screens.gameover import GameOverScreen
-from chessvania.ui.screens.postfight import PostFightScreen
+from obchession import config
+from obchession.app import ObchessionApp
+from obchession.core.fight import Outcome
+from obchession.core.postfight import Step
+from obchession.ui.screens.fight import FightScreen
+from obchession.ui.screens.gameover import GameOverScreen
+from obchession.ui.screens.postfight import PostFightScreen
 
 
 class FakeEngine:
@@ -54,7 +54,7 @@ def test_dev_mode_ships_off():
 
 def test_the_dev_bar_is_hidden_when_off():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test() as pilot:
             screen = await start_fight(pilot, app)
             assert screen.query_one("#devbar").display is False
@@ -64,7 +64,7 @@ def test_the_dev_bar_is_hidden_when_off():
 
 def test_dev_keys_do_nothing_when_off():
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test() as pilot:
             screen = await start_fight(pilot, app)
             gold = app.run_state.gold
@@ -85,7 +85,7 @@ def test_dev_keys_do_nothing_when_off():
 
 def test_the_dev_bar_appears_when_on(dev_mode):
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test() as pilot:
             screen = await start_fight(pilot, app)
             assert screen.query_one("#devbar").display is True
@@ -95,7 +95,7 @@ def test_the_dev_bar_appears_when_on(dev_mode):
 
 def test_f1_expands_the_detail_view(dev_mode):
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test() as pilot:
             screen = await start_fight(pilot, app)
             bar = screen.query_one("#devbar")
@@ -114,7 +114,7 @@ def test_f1_expands_the_detail_view(dev_mode):
 
 def test_f2_grants_gold(dev_mode):
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test() as pilot:
             await start_fight(pilot, app)
             before = app.run_state.gold
@@ -128,7 +128,7 @@ def test_f2_grants_gold(dev_mode):
 
 def test_f3_wins_the_fight_instantly(dev_mode):
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test() as pilot:
             screen = await start_fight(pilot, app)
             await pilot.press("f3")
@@ -142,7 +142,7 @@ def test_f3_wins_the_fight_instantly(dev_mode):
 
 def test_f4_loses_the_fight_instantly(dev_mode):
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test() as pilot:
             screen = await start_fight(pilot, app)
             await pilot.press("f4")
@@ -156,7 +156,7 @@ def test_f4_loses_the_fight_instantly(dev_mode):
 
 def test_f5_removes_the_enemy_piece_under_the_cursor(dev_mode):
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test() as pilot:
             screen = await start_fight(pilot, app)
 
@@ -175,7 +175,7 @@ def test_f5_removes_the_enemy_piece_under_the_cursor(dev_mode):
 
 def test_f5_refuses_to_remove_the_enemy_king(dev_mode):
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test() as pilot:
             screen = await start_fight(pilot, app)
             king = screen.fight.board.king(chess.BLACK)
@@ -191,7 +191,7 @@ def test_f5_refuses_to_remove_the_enemy_king(dev_mode):
 
 def test_post_fight_dev_keys(dev_mode):
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test() as pilot:
             screen = await start_fight(pilot, app)
             app.finish_fight(app.run_state, screen.fight, [], won=True)
@@ -221,7 +221,7 @@ def test_dev_mode_leaves_progression_intact(dev_mode):
     """It is a debugger, not a sandbox -- a forced win still advances the run."""
 
     async def scenario():
-        app = ChessvaniaApp(engine=FakeEngine(), seed=1)
+        app = ObchessionApp(engine=FakeEngine(), seed=1)
         async with app.run_test() as pilot:
             screen = await start_fight(pilot, app)
             assert app.run_state.fight_index == 0

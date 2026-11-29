@@ -4,19 +4,19 @@ import random
 
 import chess
 
-from chessvania import config
-from chessvania.core.army import Piece, army_from_fen
-from chessvania.core.ladder import build_ladder
-from chessvania.core.progress import (
+from obchession import config
+from obchession.core.army import Piece, army_from_fen
+from obchession.core.ladder import build_ladder
+from obchession.core.progress import (
     ACHIEVEMENTS,
     BY_ID,
     Profile,
     ProgressEvent,
     evaluate,
 )
-from chessvania.core.run import new_run
-from chessvania.data.enemies import POOLS
-from chessvania.data.loadouts import LOADOUTS
+from obchession.core.run import new_run
+from obchession.data.enemies import POOLS
+from obchession.data.loadouts import LOADOUTS
 
 TEXTBOOK = "8/8/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1"
 
@@ -39,7 +39,7 @@ def test_achievement_ids_are_unique():
 
 
 def test_every_achievement_has_a_check():
-    from chessvania.core.progress import CHECKS
+    from obchession.core.progress import CHECKS
 
     assert {a.id for a in ACHIEVEMENTS} <= set(CHECKS)
 

@@ -1,4 +1,4 @@
-# Chessvania
+# Obchession
 
 A terminal chess roguelike. You pilot a **persistent army** up a ladder of enemy
 formations played by Stockfish at rising Elo. Win a fight → earn **gold** based on
@@ -11,7 +11,7 @@ All the roguelike systems live between fights and never touch how a piece moves.
 
 ## Install
 
-Chessvania needs a Stockfish binary, which it does **not** bundle (it's GPL-3.0 and
+Obchession needs a Stockfish binary, which it does **not** bundle (it's GPL-3.0 and
 multi-megabyte per platform). Install one first:
 
 ```sh
@@ -30,13 +30,13 @@ python3 -m venv .venv
 ## Play
 
 ```sh
-./.venv/bin/python -m chessvania
+./.venv/bin/python -m obchession
 ```
 
 The app looks for Stockfish on your `PATH`, or at `STOCKFISH_PATH` if you set it:
 
 ```sh
-STOCKFISH_PATH=/opt/homebrew/bin/stockfish ./.venv/bin/python -m chessvania
+STOCKFISH_PATH=/opt/homebrew/bin/stockfish ./.venv/bin/python -m obchession
 ```
 
 If it can't find one, it exits with install instructions rather than a stack trace.
@@ -104,7 +104,7 @@ for good.
 8-bit effects for moves, captures, purchases and menus — square, triangle and
 noise waves at 22 kHz. **Nothing is shipped as an audio file.** Every sound is
 synthesised from a short table of (pitch, duration) steps in
-[audio/tones.py](chessvania/audio/tones.py), so retuning one means editing a
+[audio/tones.py](obchession/audio/tones.py), so retuning one means editing a
 line and adding one means adding a key:
 
 ```python
@@ -123,8 +123,8 @@ Linux, `winmm` on Windows).
 ## Saving
 
 Two files, with two different lifetimes, in your platform's user-data directory
-(`~/Library/Application Support/chessvania` on macOS). Override with
-`CHESSVANIA_DATA_DIR`.
+(`~/Library/Application Support/obchession` on macOS). Override with
+`OBCHESSION_DATA_DIR`.
 
 - **`profile.json`** — achievements, the bestiary, unlocks and settings.
   Survives everything. A profile written before settings existed still loads;
@@ -241,7 +241,7 @@ depth instead; above it, by `UCI_LimitStrength` + `UCI_Elo`. The mapping lives i
 ## Layout
 
 ```
-chessvania/
+obchession/
 ├── __main__.py         entry point; resolves Stockfish before the TUI starts
 ├── app.py              Textual App; maps run phases onto screens
 ├── config.py           every tunable constant
@@ -277,16 +277,16 @@ home square to piece, persisting across the run); the enemy has a **formation**
 (`ladder.Formation` — an authored FEN with a tier). A fight composes them into one
 ordinary chess position and mutates a *copy*, so nothing a fight does leaks back
 into your deployment except deaths, which are permanent. The full glossary lives
-in [core/\_\_init\_\_.py](chessvania/core/__init__.py).
+in [core/\_\_init\_\_.py](obchession/core/__init__.py).
 
 ## Dev mode
 
 A diagnostics mode for debugging and balancing. It is deliberately **not**
-reachable from any menu — flip `DEV_MODE` in [config.py](chessvania/config.py),
+reachable from any menu — flip `DEV_MODE` in [config.py](obchession/config.py),
 or run with the environment variable:
 
 ```sh
-CHESSVANIA_DEV=1 ./.venv/bin/python -m chessvania
+OBCHESSION_DEV=1 ./.venv/bin/python -m obchession
 ```
 
 A status strip appears at the bottom with live state — ante, Elo and which

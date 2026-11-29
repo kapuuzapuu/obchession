@@ -8,8 +8,8 @@ binary, and why the UI can be rewritten without touching game logic.
 import ast
 import pathlib
 
-CORE = pathlib.Path(__file__).resolve().parent.parent / "chessvania" / "core"
-FORBIDDEN = ("textual", "rich", "chessvania.engine", "chess.engine")
+CORE = pathlib.Path(__file__).resolve().parent.parent / "obchession" / "core"
+FORBIDDEN = ("textual", "rich", "obchession.engine", "chess.engine")
 
 
 def imported_modules(path):
@@ -80,10 +80,10 @@ def test_only_persistence_resolves_a_save_path():
     Scratch files are not state. What actually matters is that nothing outside
     `persistence` can decide where saved data lives, and that is checkable.
     """
-    package = pathlib.Path(__file__).resolve().parent.parent / "chessvania"
+    package = pathlib.Path(__file__).resolve().parent.parent / "obchession"
     owned = package / "persistence"
     reserved = ("data_dir", "profile_path", "run_path",
-                "platformdirs", "CHESSVANIA_DATA_DIR")
+                "platformdirs", "OBCHESSION_DATA_DIR")
 
     offenders = []
     for path in sorted(package.rglob("*.py")):
